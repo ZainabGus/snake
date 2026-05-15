@@ -15,8 +15,9 @@ smile.src = "img/smile.png";
 const over = new Image();
 over.src = "img/gameover.png"; 
 
-let box = 32;
+const box = 32;
 let score = 0;
+let v = 400;
 
 let food = {
     x: Math.floor(Math.random() * 17 + 1) * box, //создаем рандомные координаты для яблок по х [1, 17], по y [3, 15]
@@ -76,6 +77,7 @@ function drawGame() {
 
     if(snakeX == food.x && snakeY == food.y) {
         score++
+        if(v > 50) {v -= 50};
         food = {
             x: Math.floor(Math.random() * 17 + 1) * box,  
             y: Math.floor(Math.random() * 15 + 3) * box,
@@ -104,4 +106,4 @@ function drawGame() {
     snake.unshift(newH);
 }
 
-let time = setInterval(drawGame, 200); //создаем интервал, чтобы наша функция срабатывала каждые 100 милисекунд
+let time = setInterval(drawGame, v); //создаем интервал, чтобы наша функция срабатывала каждые 100 милисекунд
